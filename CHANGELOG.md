@@ -14,3 +14,7 @@ All notable changes to Travel Map will be documented here. The project follows S
 - Persisted light and dark themes using the cartographic design tokens.
 - Component, interaction, locale-parity, and structural accessibility tests.
 - Working Travel Map application icon for the Windows package and renderer.
+- Interactive MapLibre 3D globe and 2D map with accessible controls and selectable pins.
+- Clearly labelled sample places for Vienna, Schafberg, and Grüner See across all three statuses.
+- Online OpenFreeMap cartography with a bundled Natural Earth fallback when detailed tiles are unavailable.
+- Searchable sample place list and localized side-panel details with example trip summaries.

@@ -50,7 +50,7 @@ flowchart LR
   SERVICES --> BACKUP["Backup and restore"]
 ```
 
-The renderer never accesses SQLite or arbitrary files directly. Rust owns persistence, filesystem operations, backup, and trusted validation boundaries. See [AGENTS.md](./AGENTS.md) for invariants and implementation rules.
+The renderer never accesses SQLite or arbitrary files directly. Rust owns persistence, filesystem operations, backup, and trusted validation boundaries. See [AGENTS.md](./AGENTS.md) for invariants and implementation rules, and [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) for map data attribution and licences.
 
 ## Repository structure
 

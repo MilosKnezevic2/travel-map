@@ -29,13 +29,26 @@
     "actions": {
       "showPlaces": "Show places"
     },
-    "empty": {
-      "body": "Visited and planned places, along with places you want to visit, will appear here after you add them.",
-      "title": "No places on your globe yet"
-    },
     "eyebrow": "Your world",
-    "title": "Your travel map",
-    "visualLabel": "Empty travel globe preview"
+    "title": "Your travel map"
+  },
+  "map": {
+    "canvasLabel": "Interactive travel map",
+    "controls": {
+      "label": "Map controls",
+      "resetView": "Reset map view",
+      "switchToGlobe": "Switch to globe view",
+      "switchToMap": "Switch to flat map view",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out"
+    },
+    "errorBody": "The map could not be started. Your travel data is still safe on this device.",
+    "errorTitle": "Map unavailable",
+    "instructions": "Drag to rotate, scroll to zoom, and select a pin.",
+    "loading": "Loading the map…",
+    "loadingModule": "Preparing the interactive globe…",
+    "offline": "Offline map",
+    "retry": "Try again"
   },
   "navigation": {
     "gallery": "Gallery",
@@ -46,6 +59,7 @@
     "trips": "Trips"
   },
   "placePanel": {
+    "backToList": "Back to places list",
     "closeList": "Close places list",
     "eyebrow": "Travel map",
     "expandList": "Expand places panel",
@@ -54,11 +68,64 @@
     "noPlacesBody": "Visited and planned places, along with places you want to visit, will appear here after you add them.",
     "noSearchResults": "No matching places",
     "reduceList": "Reduce places panel",
+    "resultCount_few": "{{count}} places",
+    "resultCount_one": "{{count}} place",
+    "resultCount_other": "{{count}} places",
     "searchLabel": "Search places",
     "searchPlaceholder": "City, mountain, lake or sight"
   },
+  "placeTypes": {
+    "city": "City",
+    "lake": "Lake",
+    "mountain": "Mountain"
+  },
   "privacy": {
     "local": "Local and private"
+  },
+  "sample": {
+    "badge": "Sample",
+    "categoryLabel": "Trip type",
+    "disclaimer": "These sample places are not part of your travel history.",
+    "durationLabel": "Duration",
+    "duration_few": "{{count}} days",
+    "duration_one": "{{count}} day",
+    "duration_other": "{{count}} days",
+    "hide": "Hide samples",
+    "markerLabel": "{{name}}, {{status}}, sample place",
+    "noTrip": "This sample place is not linked to a trip yet.",
+    "notSet": "Not set",
+    "places": {
+      "gruenerSee": {
+        "category": "Nature outing",
+        "name": "Grüner See",
+        "note": "A sample wishlist lake surrounded by forest and Hochschwab peaks.",
+        "region": "Styria, Austria"
+      },
+      "schafberg": {
+        "category": "Day hike",
+        "highlight1": "Ride the SchafbergBahn",
+        "highlight2": "Summit panorama",
+        "highlight3": "Lakeside meal in St. Wolfgang",
+        "name": "Schafberg",
+        "note": "A sample one-day mountain plan with a summit railway and panoramic hike.",
+        "region": "Salzkammergut, Austria",
+        "tripTitle": "Sample Schafberg day trip"
+      },
+      "vienna": {
+        "category": "City break",
+        "highlight1": "St Stephen's Cathedral",
+        "highlight2": "Schönbrunn Palace",
+        "highlight3": "Danube Canal walk",
+        "name": "Vienna",
+        "note": "A sample of a completed city break with culture, cafés and relaxed walks.",
+        "region": "Vienna, Austria",
+        "tripTitle": "Sample Vienna weekend"
+      }
+    },
+    "regionLabel": "Region",
+    "show": "Show samples",
+    "tripHeading": "Sample trip",
+    "typeLabel": "Place type"
   },
   "sections": {
     "gallery": {

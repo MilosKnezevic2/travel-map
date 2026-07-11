@@ -1,0 +1,303 @@
+.travel-globe {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 24rem;
+  overflow: hidden;
+  isolation: isolate;
+  background: #071416;
+}
+
+.travel-globe__canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.travel-globe__canvas .maplibregl-map,
+.travel-globe__canvas .maplibregl-canvas-container,
+.travel-globe__canvas .maplibregl-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.travel-globe__canvas .maplibregl-canvas:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: -5px;
+}
+
+.travel-globe__controls {
+  position: absolute;
+  z-index: 8;
+  inset-block-start: var(--space-4);
+  inset-inline-end: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--color-border) 78%, transparent);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--color-surface-raised) 94%, transparent);
+  box-shadow: var(--shadow-card);
+}
+
+.map-control-button {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-block-end: 1px solid var(--color-border);
+  color: var(--color-ink);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.map-control-button:last-child {
+  border-block-end: 0;
+}
+
+.map-control-button:hover {
+  color: var(--color-ocean);
+  background: var(--color-ocean-soft);
+}
+
+.map-control-button--projection[aria-pressed="true"] {
+  color: var(--color-ocean);
+  background: var(--color-ocean-soft);
+}
+
+.travel-globe__instructions,
+.map-status-badge {
+  position: absolute;
+  z-index: 7;
+  margin: 0;
+  border: 1px solid color-mix(in srgb, var(--color-border) 80%, transparent);
+  border-radius: var(--radius-pill);
+  color: var(--color-ink);
+  background: color-mix(in srgb, var(--color-surface-raised) 92%, transparent);
+  box-shadow: var(--shadow-card);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.travel-globe__instructions {
+  inset-block-start: var(--space-4);
+  inset-inline-start: var(--space-4);
+  max-width: min(26rem, calc(100% - 8rem));
+  padding: var(--space-2) var(--space-3);
+}
+
+.map-status-badge {
+  inset-block-start: 3.75rem;
+  inset-inline-start: var(--space-4);
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: center;
+  gap: var(--space-2);
+  padding-inline: var(--space-3);
+  color: var(--color-planned);
+}
+
+.map-state {
+  position: absolute;
+  z-index: 9;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-8);
+  color: var(--color-ink);
+  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+  text-align: center;
+}
+
+.map-state p {
+  max-width: 34rem;
+  margin: 0;
+  color: var(--color-ink-muted);
+  line-height: 1.65;
+}
+
+.map-state__spinner {
+  width: 2rem;
+  height: 2rem;
+  border: 3px solid var(--color-border);
+  border-block-start-color: var(--color-ocean);
+  border-radius: 50%;
+  animation: map-loading-spin 700ms linear infinite;
+}
+
+@keyframes map-loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.travel-marker {
+  position: relative;
+  width: 2.75rem;
+  height: 3.25rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.travel-marker__pin {
+  position: absolute;
+  inset-block-start: 0.125rem;
+  inset-inline-start: 0.375rem;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 3px solid #fffefa;
+  border-radius: 50% 50% 50% 0;
+  background: var(--marker-color);
+  box-shadow: 0 0.35rem 0.8rem rgba(6, 25, 29, 0.34);
+  transform: rotate(-45deg);
+  transform-origin: 50% 50%;
+  transition:
+    filter var(--transition-fast),
+    scale var(--transition-fast);
+}
+
+.travel-marker__symbol {
+  position: relative;
+  display: block;
+  width: 0.75rem;
+  height: 0.75rem;
+  transform: rotate(45deg);
+}
+
+.travel-marker[data-status="visited"] {
+  --marker-color: var(--color-visited);
+}
+
+.travel-marker[data-status="visited"] .travel-marker__symbol::before {
+  position: absolute;
+  inset-block-start: 0.05rem;
+  inset-inline-start: 0.2rem;
+  width: 0.3rem;
+  height: 0.55rem;
+  border: solid #fff;
+  border-width: 0 0.15rem 0.15rem 0;
+  content: "";
+  transform: rotate(45deg);
+}
+
+.travel-marker[data-status="planned"] {
+  --marker-color: var(--color-planned);
+}
+
+.travel-marker[data-status="planned"] .travel-marker__symbol {
+  width: 0.65rem;
+  height: 0.65rem;
+  border: 2px solid #fff;
+  border-radius: 0.1rem;
+  transform: rotate(90deg);
+}
+
+.travel-marker[data-status="wishlist"] {
+  --marker-color: var(--color-wishlist);
+}
+
+.travel-marker[data-status="wishlist"] .travel-marker__symbol {
+  background: #fff;
+  clip-path: polygon(
+    50% 0%,
+    61% 34%,
+    98% 35%,
+    68% 56%,
+    79% 92%,
+    50% 71%,
+    21% 92%,
+    32% 56%,
+    2% 35%,
+    39% 34%
+  );
+}
+
+.travel-marker:hover .travel-marker__pin,
+.travel-marker:focus-visible .travel-marker__pin,
+.travel-marker--selected .travel-marker__pin {
+  filter: brightness(1.08);
+  scale: 1.16;
+}
+
+.travel-marker:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-pill);
+}
+
+.travel-globe .maplibregl-ctrl-bottom-left {
+  inset-block-end: var(--space-2);
+  inset-inline-start: var(--space-2);
+}
+
+.travel-globe .maplibregl-ctrl-bottom-right {
+  max-width: calc(100% - 8rem);
+}
+
+.travel-globe .maplibregl-ctrl-attrib {
+  color: #24363a;
+  background: rgba(255, 255, 255, 0.88);
+  font-size: 0.625rem;
+}
+
+@media (max-width: 860px) {
+  .travel-globe {
+    min-height: 22rem;
+  }
+
+  .travel-globe__controls {
+    inset-block-start: var(--space-3);
+    inset-inline-end: var(--space-3);
+  }
+
+  .travel-globe__instructions {
+    inset-block-start: var(--space-3);
+    inset-inline-start: var(--space-3);
+    max-width: calc(100% - 5.5rem);
+  }
+
+  .map-status-badge {
+    inset-block-start: 3.5rem;
+    inset-inline-start: var(--space-3);
+  }
+}
+
+@media (max-width: 480px) {
+  .travel-globe {
+    min-height: 19rem;
+  }
+
+  .travel-globe__instructions {
+    max-width: calc(100% - 4.75rem);
+    font-size: 0.6875rem;
+  }
+
+  .map-control-button {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .travel-globe .maplibregl-ctrl-attrib {
+    max-width: calc(100vw - 2rem);
+    font-size: 0.5625rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-state__spinner {
+    animation: none;
+  }
+}

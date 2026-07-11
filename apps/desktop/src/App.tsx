@@ -1,23 +1,17 @@
 import {
-  CheckCircle2,
   Earth,
   House,
   Images,
   Languages,
-  ListFilter,
   MapPinned,
-  Maximize2,
-  Minimize2,
   MoonStar,
-  Search,
   Settings2,
   ShieldCheck,
-  Star,
   SunMedium,
-  X,
 } from "lucide-react";
 import { type ChangeEvent, type ComponentType, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { GlobeWorkspace } from "@/features/globe/GlobeWorkspace";
 import { type SupportedLocale, supportedLocales } from "@/i18n";
 import { useTheme } from "@/theme/useTheme";
 import "./App.css";
@@ -38,174 +32,6 @@ const navigationItems: NavigationItem[] = [
 ];
 
 const localeStorageKey = "travel-map-locale";
-
-function GlobeWorkspace() {
-  const { t } = useTranslation();
-  const [isPlaceListOpen, setIsPlaceListOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [sheetSize, setSheetSize] = useState<"full" | "half">("half");
-  const listTriggerRef = useRef<HTMLButtonElement>(null);
-  const searchInputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    if (!isPlaceListOpen) {
-      return;
-    }
-
-    searchInputRef.current?.focus();
-
-    function closeOnEscape(event: KeyboardEvent) {
-      if (event.key !== "Escape") {
-        return;
-      }
-
-      listTriggerRef.current?.focus();
-      setIsPlaceListOpen(false);
-    }
-
-    window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
-  }, [isPlaceListOpen]);
-
-  function closePlaceList() {
-    listTriggerRef.current?.focus();
-    setIsPlaceListOpen(false);
-  }
-
-  function togglePlaceList() {
-    if (isPlaceListOpen) {
-      setIsPlaceListOpen(false);
-      return;
-    }
-
-    setSheetSize("half");
-    setIsPlaceListOpen(true);
-  }
-
-  return (
-    <div className={`globe-workspace${isPlaceListOpen ? " globe-workspace--panel-open" : ""}`}>
-      <section className="globe-stage" aria-labelledby="globe-stage-title">
-        <div className="globe-stage__header">
-          <div>
-            <p className="eyebrow">{t("globe.eyebrow")}</p>
-            <h2 id="globe-stage-title">{t("globe.title")}</h2>
-          </div>
-          <button
-            type="button"
-            className="button button--secondary"
-            aria-expanded={isPlaceListOpen}
-            aria-controls="places-panel"
-            ref={listTriggerRef}
-            onClick={togglePlaceList}
-          >
-            <ListFilter aria-hidden={true} size={18} />
-            <span>{t("globe.actions.showPlaces")}</span>
-          </button>
-        </div>
-
-        <div className="globe-visual-region">
-          <div className="globe-orbit" role="img" aria-label={t("globe.visualLabel")}>
-            <div className="globe-sphere">
-              <span className="globe-line globe-line--latitude globe-line--latitude-top" />
-              <span className="globe-line globe-line--latitude globe-line--latitude-middle" />
-              <span className="globe-line globe-line--latitude globe-line--latitude-bottom" />
-              <span className="globe-line globe-line--longitude globe-line--longitude-left" />
-              <span className="globe-line globe-line--longitude globe-line--longitude-right" />
-            </div>
-          </div>
-
-          <div className="globe-empty-state">
-            <p className="globe-empty-state__title">{t("globe.empty.title")}</p>
-            <p>{t("globe.empty.body")}</p>
-          </div>
-        </div>
-
-        <fieldset className="globe-legend">
-          <legend className="visually-hidden">{t("status.legendLabel")}</legend>
-          <div className="status-chip status-chip--visited">
-            <CheckCircle2 aria-hidden={true} size={16} />
-            <span>{t("status.visited")}</span>
-            <strong className="status-chip__count">0</strong>
-          </div>
-          <div className="status-chip status-chip--planned">
-            <span className="status-diamond" aria-hidden={true} />
-            <span>{t("status.planned")}</span>
-            <strong className="status-chip__count">0</strong>
-          </div>
-          <div className="status-chip status-chip--wishlist">
-            <Star aria-hidden={true} size={16} />
-            <span>{t("status.wishlist")}</span>
-            <strong className="status-chip__count">0</strong>
-          </div>
-        </fieldset>
-      </section>
-
-      {isPlaceListOpen ? (
-        <aside
-          className="place-panel place-panel--list-open"
-          id="places-panel"
-          aria-labelledby="place-panel-title"
-          data-sheet-size={sheetSize}
-        >
-          <div className="place-panel__header">
-            <div>
-              <p className="eyebrow">{t("placePanel.eyebrow")}</p>
-              <h2 id="place-panel-title">{t("placePanel.listTitle")}</h2>
-            </div>
-            <div className="place-panel__actions">
-              <button
-                type="button"
-                className="icon-button place-panel__resize"
-                aria-label={
-                  sheetSize === "half" ? t("placePanel.expandList") : t("placePanel.reduceList")
-                }
-                onClick={() => setSheetSize((size) => (size === "half" ? "full" : "half"))}
-              >
-                {sheetSize === "half" ? (
-                  <Maximize2 aria-hidden={true} size={19} />
-                ) : (
-                  <Minimize2 aria-hidden={true} size={19} />
-                )}
-              </button>
-              <button
-                type="button"
-                className="icon-button place-panel__close"
-                aria-label={t("placePanel.closeList")}
-                onClick={closePlaceList}
-              >
-                <X aria-hidden={true} size={20} />
-              </button>
-            </div>
-          </div>
-
-          <div className="place-panel__list-content">
-            <label className="search-field" htmlFor="place-search">
-              <span>{t("placePanel.searchLabel")}</span>
-              <span className="search-field__control">
-                <Search aria-hidden={true} size={18} />
-                <input
-                  id="place-search"
-                  type="search"
-                  ref={searchInputRef}
-                  value={searchQuery}
-                  placeholder={t("placePanel.searchPlaceholder")}
-                  onChange={(event) => setSearchQuery(event.currentTarget.value)}
-                />
-              </span>
-            </label>
-            <div className="panel-empty-state" role="status" aria-live="polite">
-              <MapPinned aria-hidden={true} size={30} />
-              <p className="panel-empty-state__title">
-                {searchQuery.trim() ? t("placePanel.noSearchResults") : t("placePanel.noPlaces")}
-              </p>
-              {searchQuery.trim() ? null : <p>{t("placePanel.noPlacesBody")}</p>}
-            </div>
-          </div>
-        </aside>
-      ) : null}
-    </div>
-  );
-}
 
 type EmptySectionProps = {
   onOpenGlobe: () => void;
@@ -363,7 +189,7 @@ function App() {
 
         <main id="main-content" className="main-content" tabIndex={-1} ref={mainRef}>
           {activeSection === "globe" ? (
-            <GlobeWorkspace />
+            <GlobeWorkspace theme={theme} />
           ) : (
             <EmptySection section={activeSection} onOpenGlobe={() => changeSection("globe")} />
           )}

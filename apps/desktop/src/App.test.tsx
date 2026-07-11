@@ -1,13 +1,23 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import axe from "axe-core";
-import { beforeEach, describe, expect, test } from "vitest";
+import { beforeEach, describe, expect, test, vi } from "vitest";
 import App from "./App";
 import { i18n } from "./i18n";
 import de from "./i18n/locales/de.json";
 import en from "./i18n/locales/en.json";
 import srLatn from "./i18n/locales/sr-Latn.json";
 import { initializeTheme } from "./theme/useTheme";
+
+vi.mock("./features/globe/TravelGlobe", () => ({
+  default: ({ onPlaceSelect }: { onPlaceSelect: (placeId: string) => void }) => (
+    <div data-testid="travel-globe">
+      <button type="button" onClick={() => onPlaceSelect("sample-vienna")}>
+        Select sample Vienna
+      </button>
+    </div>
+  ),
+}));
 
 interface TranslationTree {
   [key: string]: string | TranslationTree;
@@ -22,27 +32,24 @@ function collectTranslationKeys(tree: TranslationTree, prefix = ""): string[] {
     .sort();
 }
 
-describe("Travel Map foundation shell", () => {
+describe("Travel Map app shell", () => {
   beforeEach(async () => {
     await i18n.changeLanguage("en");
   });
 
-  test("renders the primary navigation and empty globe without fabricated places", () => {
+  test("renders the globe workspace with clearly labelled sample places", async () => {
     render(<App />);
 
     expect(screen.getByRole("navigation", { name: "Primary navigation" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 1, name: "Globe" })).toBeInTheDocument();
-    expect(screen.getByText("No places on your globe yet")).toBeInTheDocument();
-    const visitedStat = screen.getByText("Visited").closest("div");
-    const plannedStat = screen.getByText("Planned").closest("div");
-    const wishlistStat = screen.getByText("Want to visit").closest("div");
-
-    expect(visitedStat).not.toBeNull();
-    expect(plannedStat).not.toBeNull();
-    expect(wishlistStat).not.toBeNull();
-    expect(within(visitedStat as HTMLElement).getByText("0")).toBeInTheDocument();
-    expect(within(plannedStat as HTMLElement).getByText("0")).toBeInTheDocument();
-    expect(within(wishlistStat as HTMLElement).getByText("0")).toBeInTheDocument();
+    expect(await screen.findByTestId("travel-globe")).toBeInTheDocument();
+    expect(
+      screen.getByText("These sample places are not part of your travel history."),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Visited")).toBeInTheDocument();
+    expect(screen.getByText("Planned")).toBeInTheDocument();
+    expect(screen.getByText("Want to visit")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Hide samples" })).toBeInTheDocument();
   });
 
   test("moves focus to the workspace when primary navigation changes", async () => {
@@ -98,8 +105,14 @@ describe("Travel Map foundation shell", () => {
     await user.click(listTrigger);
     const searchInput = screen.getByRole("searchbox", { name: "Search places" });
     expect(searchInput).toHaveFocus();
-    await user.type(searchInput, "Vienna");
+    expect(screen.getByText("3 places")).toBeInTheDocument();
 
+    await user.type(searchInput, "Vienna");
+    expect(screen.getByText("Vienna")).toBeInTheDocument();
+    expect(screen.getByText("1 place")).toBeInTheDocument();
+
+    await user.clear(searchInput);
+    await user.type(searchInput, "Atlantis");
     expect(screen.getByText("No matching places")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Close places list" })).toBeInTheDocument();
 
@@ -108,8 +121,23 @@ describe("Travel Map foundation shell", () => {
     expect(listTrigger).toHaveFocus();
   });
 
+  test("opens localized sample details when a map pin is selected", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(await screen.findByRole("button", { name: "Select sample Vienna" }));
+
+    expect(screen.getByRole("heading", { level: 2, name: "Vienna" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 3, name: "Sample Vienna weekend" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("3 days")).toBeInTheDocument();
+    expect(screen.getAllByText("Sample").length).toBeGreaterThan(1);
+  });
+
   test("has no detectable structural accessibility violations", async () => {
     const { container } = render(<App />);
+    await screen.findByTestId("travel-globe");
 
     const results = await axe.run(container, {
       rules: {

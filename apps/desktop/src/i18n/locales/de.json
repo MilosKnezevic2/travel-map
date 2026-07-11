@@ -29,13 +29,26 @@
     "actions": {
       "showPlaces": "Orte anzeigen"
     },
-    "empty": {
-      "body": "Besuchte und geplante Orte sowie deine Wunschorte erscheinen hier, sobald du sie hinzufügst.",
-      "title": "Noch keine Orte auf deinem Globus"
-    },
     "eyebrow": "Deine Welt",
-    "title": "Deine Reisekarte",
-    "visualLabel": "Leere Vorschau des Reiseglobus"
+    "title": "Deine Reisekarte"
+  },
+  "map": {
+    "canvasLabel": "Interaktive Reisekarte",
+    "controls": {
+      "label": "Kartensteuerung",
+      "resetView": "Kartenansicht zurücksetzen",
+      "switchToGlobe": "Zur Globusansicht wechseln",
+      "switchToMap": "Zur flachen Kartenansicht wechseln",
+      "zoomIn": "Vergrößern",
+      "zoomOut": "Verkleinern"
+    },
+    "errorBody": "Die Karte konnte nicht gestartet werden. Deine Reisedaten sind auf diesem Gerät weiterhin sicher.",
+    "errorTitle": "Karte nicht verfügbar",
+    "instructions": "Zum Drehen ziehen, zum Zoomen scrollen und einen Pin auswählen.",
+    "loading": "Karte wird geladen…",
+    "loadingModule": "Der interaktive Globus wird vorbereitet…",
+    "offline": "Offline-Karte",
+    "retry": "Erneut versuchen"
   },
   "navigation": {
     "gallery": "Galerie",
@@ -46,6 +59,7 @@
     "trips": "Reisen"
   },
   "placePanel": {
+    "backToList": "Zurück zur Ortsliste",
     "closeList": "Ortsliste schließen",
     "eyebrow": "Reisekarte",
     "expandList": "Ortsbereich vergrößern",
@@ -54,11 +68,64 @@
     "noPlacesBody": "Besuchte und geplante Orte sowie deine Wunschorte erscheinen hier, sobald du sie hinzufügst.",
     "noSearchResults": "Keine passenden Orte",
     "reduceList": "Ortsbereich verkleinern",
+    "resultCount_few": "{{count}} Orte",
+    "resultCount_one": "{{count}} Ort",
+    "resultCount_other": "{{count}} Orte",
     "searchLabel": "Orte durchsuchen",
     "searchPlaceholder": "Stadt, Berg, See oder Sehenswürdigkeit"
   },
+  "placeTypes": {
+    "city": "Stadt",
+    "lake": "See",
+    "mountain": "Berg"
+  },
   "privacy": {
     "local": "Lokal und privat"
+  },
+  "sample": {
+    "badge": "Beispiel",
+    "categoryLabel": "Reiseart",
+    "disclaimer": "Diese Beispielorte gehören nicht zu deinen Reisen.",
+    "durationLabel": "Dauer",
+    "duration_few": "{{count}} Tage",
+    "duration_one": "{{count}} Tag",
+    "duration_other": "{{count}} Tage",
+    "hide": "Beispiele ausblenden",
+    "markerLabel": "{{name}}, {{status}}, Beispielort",
+    "noTrip": "Dieser Beispielort ist noch keiner Reise zugeordnet.",
+    "notSet": "Nicht festgelegt",
+    "places": {
+      "gruenerSee": {
+        "category": "Naturausflug",
+        "name": "Grüner See",
+        "note": "Ein Beispiel-Wunschort: ein See zwischen Wald und den Gipfeln des Hochschwab.",
+        "region": "Steiermark, Österreich"
+      },
+      "schafberg": {
+        "category": "Tageswanderung",
+        "highlight1": "Fahrt mit der SchafbergBahn",
+        "highlight2": "Panorama vom Gipfel",
+        "highlight3": "Essen am See in St. Wolfgang",
+        "name": "Schafberg",
+        "note": "Ein Beispiel für einen eintägigen Bergplan mit Zahnradbahn und Panorama-Wanderung.",
+        "region": "Salzkammergut, Österreich",
+        "tripTitle": "Beispiel-Tagesausflug zum Schafberg"
+      },
+      "vienna": {
+        "category": "Städtereise",
+        "highlight1": "Stephansdom",
+        "highlight2": "Schloss Schönbrunn",
+        "highlight3": "Spaziergang am Donaukanal",
+        "name": "Wien",
+        "note": "Ein Beispiel für eine abgeschlossene Städtereise mit Kultur, Cafés und entspannten Spaziergängen.",
+        "region": "Wien, Österreich",
+        "tripTitle": "Beispiel-Wochenende in Wien"
+      }
+    },
+    "regionLabel": "Region",
+    "show": "Beispiele anzeigen",
+    "tripHeading": "Beispielreise",
+    "typeLabel": "Ortsart"
   },
   "sections": {
     "gallery": {

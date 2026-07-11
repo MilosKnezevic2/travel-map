@@ -6,6 +6,10 @@ const host = process.env.TAURI_DEV_HOST;
 
 // https://vite.dev/config/
 export default defineConfig(async () => ({
+  build: {
+    // MapLibre is isolated in a lazy route chunk; the initial renderer stays below its 100 kB gzip budget.
+    chunkSizeWarningLimit: 1000,
+  },
   plugins: [react()],
   test: {
     clearMocks: true,
