@@ -1,0 +1,17 @@
+pre-commit:
+  parallel: false
+  commands:
+    format-and-lint-staged:
+      glob: "*.{js,jsx,ts,tsx,json,jsonc,css,md,yaml,yml}"
+      run: pnpm exec biome check --write --no-errors-on-unmatched {staged_files}
+      stage_fixed: true
+    typecheck:
+      run: pnpm typecheck
+    tests:
+      run: pnpm test
+
+pre-push:
+  parallel: false
+  commands:
+    fast-quality-gate:
+      run: pnpm check

@@ -1,0 +1,16 @@
+* text=auto eol=lf
+
+*.ico binary
+*.icns binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary
+*.avif binary
+*.mp4 binary
+*.mov binary
+*.webm binary
+*.sqlite3 binary
+*.travelmap binary
+
+*.ps1 text eol=crlf

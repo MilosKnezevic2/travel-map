@@ -1,0 +1,30 @@
+{
+  "name": "travel-map",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@11.7.0",
+  "engines": {
+    "node": ">=22.12.0",
+    "pnpm": ">=11.7.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @travel-map/desktop tauri dev",
+    "dev:web": "pnpm --filter @travel-map/desktop dev",
+    "build": "pnpm --filter @travel-map/desktop tauri build --bundles nsis",
+    "build:web": "pnpm --filter @travel-map/desktop build:web",
+    "format": "biome check --write .",
+    "format:check": "biome check .",
+    "lint": "biome lint --error-on-warnings .",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "test:rust": "cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml",
+    "check:rust": "cargo fmt --manifest-path apps/desktop/src-tauri/Cargo.toml -- --check && cargo clippy --manifest-path apps/desktop/src-tauri/Cargo.toml --all-targets --all-features -- -D warnings",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test",
+    "verify": "pnpm check && pnpm check:rust && pnpm test:rust && pnpm build:web",
+    "prepare": "lefthook install"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "catalog:",
+    "lefthook": "catalog:"
+  }
+}
