@@ -1,12 +1,22 @@
 import { fileURLToPath, URL } from "node:url";
 import react from "@vitejs/plugin-react";
-import { defineConfig } from "vite";
+import { defineConfig } from "vitest/config";
 
 const host = process.env.TAURI_DEV_HOST;
 
 // https://vite.dev/config/
 export default defineConfig(async () => ({
+  build: {
+    // MapLibre is isolated in a lazy route chunk; the initial renderer stays below its 100 kB gzip budget.
+    chunkSizeWarningLimit: 1000,
+  },
   plugins: [react()],
+  test: {
+    clearMocks: true,
+    environment: "jsdom",
+    restoreMocks: true,
+    setupFiles: ["./src/test/setup.ts"],
+  },
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),
