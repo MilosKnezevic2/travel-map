@@ -1,9 +1,23 @@
+import "@fontsource-variable/plus-jakarta-sans/index.css";
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
+import { AppErrorBoundary } from "./AppErrorBoundary";
+import "./i18n";
+import { initializeTheme } from "./theme/useTheme";
 
-ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
+initializeTheme();
+
+const rootElement = document.getElementById("root");
+
+if (!rootElement) {
+  throw new Error("Travel Map root element is missing.");
+}
+
+ReactDOM.createRoot(rootElement).render(
   <React.StrictMode>
-    <App />
+    <AppErrorBoundary>
+      <App />
+    </AppErrorBoundary>
   </React.StrictMode>,
 );

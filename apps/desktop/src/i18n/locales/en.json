@@ -1,0 +1,92 @@
+{
+  "accessibility": {
+    "skipToContent": "Skip to main content"
+  },
+  "app": {
+    "name": "Travel Map",
+    "tagline": "Private travel journal"
+  },
+  "controls": {
+    "language": "Language",
+    "languages": {
+      "de": "Deutsch",
+      "en": "English",
+      "srLatn": "Srpski (latinica)"
+    },
+    "theme": {
+      "dark": "Dark",
+      "light": "Light",
+      "switchToDark": "Switch to dark theme",
+      "switchToLight": "Switch to light theme"
+    }
+  },
+  "errors": {
+    "boundaryBody": "Reload the app to try again.",
+    "boundaryTitle": "Travel Map could not display the app",
+    "reload": "Reload app"
+  },
+  "globe": {
+    "actions": {
+      "showPlaces": "Show places"
+    },
+    "empty": {
+      "body": "Visited and planned places, along with places you want to visit, will appear here after you add them.",
+      "title": "No places on your globe yet"
+    },
+    "eyebrow": "Your world",
+    "title": "Your travel map",
+    "visualLabel": "Empty travel globe preview"
+  },
+  "navigation": {
+    "gallery": "Gallery",
+    "globe": "Globe",
+    "home": "Home",
+    "primaryLabel": "Primary navigation",
+    "settings": "Settings",
+    "trips": "Trips"
+  },
+  "placePanel": {
+    "closeList": "Close places list",
+    "eyebrow": "Travel map",
+    "expandList": "Expand places panel",
+    "listTitle": "Places on your map",
+    "noPlaces": "No places yet",
+    "noPlacesBody": "Visited and planned places, along with places you want to visit, will appear here after you add them.",
+    "noSearchResults": "No matching places",
+    "reduceList": "Reduce places panel",
+    "searchLabel": "Search places",
+    "searchPlaceholder": "City, mountain, lake or sight"
+  },
+  "privacy": {
+    "local": "Local and private"
+  },
+  "sections": {
+    "gallery": {
+      "body": "Photos and videos from your trips will form a private gallery stored on this device.",
+      "eyebrow": "Private media",
+      "title": "Your gallery is empty"
+    },
+    "home": {
+      "body": "Add a past trip or save a place for later. Your plans and memories will appear here.",
+      "eyebrow": "Travel overview",
+      "openGlobe": "Open your globe",
+      "title": "Your travel story starts here"
+    },
+    "settings": {
+      "body": "Language and appearance are stored locally. Backup, storage and privacy controls will live here as they become available.",
+      "eyebrow": "Local preferences",
+      "title": "Make Travel Map yours"
+    },
+    "trips": {
+      "body": "Short outings and long multi-city holidays will use the same flexible trip structure.",
+      "eyebrow": "Plans and memories",
+      "title": "No trips yet"
+    }
+  },
+  "status": {
+    "legendLabel": "Place status legend",
+    "planned": "Planned",
+    "visited": "Visited",
+    "wishlist": "Want to visit"
+  }
+}

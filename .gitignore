@@ -8,6 +8,11 @@ target/
 apps/desktop/src-tauri/target/
 apps/desktop/src-tauri/gen/
 
+# Non-Windows output produced by the cross-platform Tauri icon generator
+apps/desktop/src-tauri/icons/64x64.png
+apps/desktop/src-tauri/icons/android/
+apps/desktop/src-tauri/icons/ios/
+
 # Test output
 coverage/
 playwright-report/

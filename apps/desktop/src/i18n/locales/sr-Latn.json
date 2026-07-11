@@ -1,0 +1,92 @@
+{
+  "accessibility": {
+    "skipToContent": "Preskoči na glavni sadržaj"
+  },
+  "app": {
+    "name": "Travel Map",
+    "tagline": "Privatni dnevnik putovanja"
+  },
+  "controls": {
+    "language": "Jezik",
+    "languages": {
+      "de": "Deutsch",
+      "en": "English",
+      "srLatn": "Srpski (latinica)"
+    },
+    "theme": {
+      "dark": "Tamna",
+      "light": "Svetla",
+      "switchToDark": "Prebaci na tamnu temu",
+      "switchToLight": "Prebaci na svetlu temu"
+    }
+  },
+  "errors": {
+    "boundaryBody": "Ponovo učitaj aplikaciju da pokušaš još jednom.",
+    "boundaryTitle": "Travel Map ne može da prikaže aplikaciju",
+    "reload": "Ponovo učitaj aplikaciju"
+  },
+  "globe": {
+    "actions": {
+      "showPlaces": "Prikaži mesta"
+    },
+    "empty": {
+      "body": "Posećena i planirana mesta, kao i mesta koja želiš da posetiš, pojaviće se ovde kada ih dodaš.",
+      "title": "Na globusu još nema mesta"
+    },
+    "eyebrow": "Tvoj svet",
+    "title": "Tvoja mapa putovanja",
+    "visualLabel": "Prazan pregled globusa putovanja"
+  },
+  "navigation": {
+    "gallery": "Galerija",
+    "globe": "Globus",
+    "home": "Početna",
+    "primaryLabel": "Glavna navigacija",
+    "settings": "Podešavanja",
+    "trips": "Putovanja"
+  },
+  "placePanel": {
+    "closeList": "Zatvori listu mesta",
+    "eyebrow": "Mapa putovanja",
+    "expandList": "Proširi panel sa mestima",
+    "listTitle": "Mesta na tvojoj mapi",
+    "noPlaces": "Još nema mesta",
+    "noPlacesBody": "Posećena i planirana mesta, kao i mesta koja želiš da posetiš, pojaviće se ovde kada ih dodaš.",
+    "noSearchResults": "Nema odgovarajućih mesta",
+    "reduceList": "Smanji panel sa mestima",
+    "searchLabel": "Pretraži mesta",
+    "searchPlaceholder": "Grad, planina, jezero ili znamenitost"
+  },
+  "privacy": {
+    "local": "Lokalno i privatno"
+  },
+  "sections": {
+    "gallery": {
+      "body": "Fotografije i video-snimci sa putovanja činiće privatnu galeriju sačuvanu na ovom uređaju.",
+      "eyebrow": "Privatni sadržaj",
+      "title": "Tvoja galerija je prazna"
+    },
+    "home": {
+      "body": "Dodaj prethodno putovanje ili sačuvaj mesto za kasnije. Tvoji planovi i uspomene pojaviće se ovde.",
+      "eyebrow": "Pregled putovanja",
+      "openGlobe": "Otvori svoj globus",
+      "title": "Tvoja priča o putovanjima počinje ovde"
+    },
+    "settings": {
+      "body": "Jezik i izgled se čuvaju lokalno. Podešavanja za backup, prostor i privatnost biće dostupna ovde.",
+      "eyebrow": "Lokalna podešavanja",
+      "title": "Prilagodi Travel Map sebi"
+    },
+    "trips": {
+      "body": "Kratki izleti i duga putovanja kroz više gradova koristiće istu fleksibilnu strukturu putovanja.",
+      "eyebrow": "Planovi i uspomene",
+      "title": "Još nema putovanja"
+    }
+  },
+  "status": {
+    "legendLabel": "Legenda statusa mesta",
+    "planned": "Isplanirano",
+    "visited": "Posećeno",
+    "wishlist": "Želim da posetim"
+  }
+}

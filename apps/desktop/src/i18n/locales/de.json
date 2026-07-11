@@ -1,0 +1,92 @@
+{
+  "accessibility": {
+    "skipToContent": "Zum Hauptinhalt springen"
+  },
+  "app": {
+    "name": "Travel Map",
+    "tagline": "Privates Reisetagebuch"
+  },
+  "controls": {
+    "language": "Sprache",
+    "languages": {
+      "de": "Deutsch",
+      "en": "English",
+      "srLatn": "Srpski (latinica)"
+    },
+    "theme": {
+      "dark": "Dunkel",
+      "light": "Hell",
+      "switchToDark": "Zum dunklen Erscheinungsbild wechseln",
+      "switchToLight": "Zum hellen Erscheinungsbild wechseln"
+    }
+  },
+  "errors": {
+    "boundaryBody": "Lade die App neu, um es noch einmal zu versuchen.",
+    "boundaryTitle": "Travel Map konnte die App nicht anzeigen",
+    "reload": "App neu laden"
+  },
+  "globe": {
+    "actions": {
+      "showPlaces": "Orte anzeigen"
+    },
+    "empty": {
+      "body": "Besuchte und geplante Orte sowie deine Wunschorte erscheinen hier, sobald du sie hinzufügst.",
+      "title": "Noch keine Orte auf deinem Globus"
+    },
+    "eyebrow": "Deine Welt",
+    "title": "Deine Reisekarte",
+    "visualLabel": "Leere Vorschau des Reiseglobus"
+  },
+  "navigation": {
+    "gallery": "Galerie",
+    "globe": "Globus",
+    "home": "Start",
+    "primaryLabel": "Hauptnavigation",
+    "settings": "Einstellungen",
+    "trips": "Reisen"
+  },
+  "placePanel": {
+    "closeList": "Ortsliste schließen",
+    "eyebrow": "Reisekarte",
+    "expandList": "Ortsbereich vergrößern",
+    "listTitle": "Orte auf deiner Karte",
+    "noPlaces": "Noch keine Orte",
+    "noPlacesBody": "Besuchte und geplante Orte sowie deine Wunschorte erscheinen hier, sobald du sie hinzufügst.",
+    "noSearchResults": "Keine passenden Orte",
+    "reduceList": "Ortsbereich verkleinern",
+    "searchLabel": "Orte durchsuchen",
+    "searchPlaceholder": "Stadt, Berg, See oder Sehenswürdigkeit"
+  },
+  "privacy": {
+    "local": "Lokal und privat"
+  },
+  "sections": {
+    "gallery": {
+      "body": "Fotos und Videos deiner Reisen bilden eine private Galerie, die auf diesem Gerät gespeichert ist.",
+      "eyebrow": "Private Medien",
+      "title": "Deine Galerie ist leer"
+    },
+    "home": {
+      "body": "Füge eine vergangene Reise hinzu oder merke dir einen Ort für später. Deine Pläne und Erinnerungen erscheinen dann hier.",
+      "eyebrow": "Reiseübersicht",
+      "openGlobe": "Deinen Globus öffnen",
+      "title": "Deine Reisegeschichte beginnt hier"
+    },
+    "settings": {
+      "body": "Sprache und Erscheinungsbild werden lokal gespeichert. Einstellungen für Sicherung, Speicher und Datenschutz kommen hier hinzu.",
+      "eyebrow": "Lokale Einstellungen",
+      "title": "Richte Travel Map für dich ein"
+    },
+    "trips": {
+      "body": "Kurze Ausflüge und lange Reisen durch mehrere Städte nutzen dieselbe flexible Reisestruktur.",
+      "eyebrow": "Pläne und Erinnerungen",
+      "title": "Noch keine Reisen"
+    }
+  },
+  "status": {
+    "legendLabel": "Legende der Ortsstatus",
+    "planned": "Geplant",
+    "visited": "Besucht",
+    "wishlist": "Möchte ich besuchen"
+  }
+}
